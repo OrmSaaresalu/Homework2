@@ -1,5 +1,32 @@
-# Vue 3 + Vite
+# Homework 4 - PostIt (Node.js + PostgreSQL + JWT + Vue)
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+The JWT is stored in an httpOnly cookie, as in the week 14 lab.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Setup
+
+1. Create the database once (tables are created automatically when the back-end starts):
+   `createdb postit` (or `CREATE DATABASE postit;` in psql)
+2. Back-end:
+   ```
+   cd backend
+   cp .env.example .env   # fill in DB_PASSWORD and JWT_SECRET
+   npm install
+   npm run dev            # http://localhost:3000
+   ```
+3. Front-end (in a second terminal):
+   ```
+   cd frontend
+   npm install
+   npm run dev            # http://localhost:5173
+   ```
+   The front-end must run on the origin set as `FRONTEND_ORIGIN` in `.env` (CORS with credentials).
+
+## API
+
+| Method | Path | Auth | Notes |
+| --- | --- | --- | --- |
+| GET | /api/auth/authenticate | no | `{ authenticated: true/false }`, used by the router guard |
+| POST | /api/auth/signup | no | `{ email, password }`, sets the JWT cookie |
+| POST | /api/auth/login | no | `{ email, password }`, sets the JWT cookie |
+| POST | /api/auth/logout | no | removes the JWT cookie |
+| GET | /api/posts | JWT cookie | all posts, newest first |
