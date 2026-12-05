@@ -1,40 +1,55 @@
 <script setup>
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
 import { useStore } from "vuex";
 import PostItem from "../components/PostItem.vue";
 
 const store = useStore();
-const status = ref("Loading posts...");
+const router = useRouter();
+
+const posts = computed(() => store.getters["posts/allPosts"]);
+const hasPosts = computed(() => store.getters["posts/hasPosts"]);
+const statusMessage = ref("Loading posts...");
 
 onMounted(async () => {
-  // Only fetch once. Fetching again on every visit would overwrite likes.
-  if (store.state.posts.length > 0) return;
-
   try {
-    await store.dispatch("fetchPosts");
+    await store.dispatch("posts/fetchPosts");
+    statusMessage.value = "No posts yet.";
   } catch (error) {
     console.error("Failed to load posts:", error);
-    status.value = "Could not load posts.";
+    statusMessage.value = "Could not load posts.";
   }
 });
+
+// App.vue redirects to the login page once the user is logged out.
+async function logout() {
+  try {
+    await store.dispatch("auth/logout");
+  } catch (error) {
+    console.error("Logout failed:", error);
+  }
+}
+
+function goToAddPost() {
+  router.push({ name: "add-post" });
+}
 </script>
 
 <template>
   <section class="home">
-    <h1 class="hidden">PostIt</h1>
+    <h1 class="visually-hidden">Home</h1>
     <aside class="side"></aside>
 
     <div class="content">
-      <p v-if="store.state.posts.length === 0">{{ status }}</p>
-      <PostItem v-for="post in store.state.posts" :key="post.id" :id="post.id" />
-      <button
-        v-if="store.state.posts.length > 0"
-        class="reset-likes"
-        type="button"
-        @click="store.commit('RESET_LIKES')"
-      >
-        Reset likes
-      </button>
+      <button class="pill-button logout" type="button" @click="logout">Logout</button>
+
+      <p v-if="!hasPosts" class="status">{{ statusMessage }}</p>
+      <PostItem v-for="post in posts" :key="post.id" :post="post" />
+
+      <div class="bottom-actions">
+        <button class="pill-button" type="button" @click="goToAddPost">Add post</button>
+        <!-- TODO (teammate): "Delete all" button goes here (dispatch posts/deleteAllPosts) -->
+      </div>
     </div>
 
     <aside class="side"></aside>
@@ -60,29 +75,21 @@ onMounted(async () => {
   gap: 10px;
 }
 
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-
-.reset-likes {
+.logout {
   align-self: center;
-  padding: 6px 18px;
-  margin-bottom: 10px;
-  border: none;
-  border-radius: 999px;
-  background: #1f497d;
-  color: #fff;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.15s;
+  padding: 3px 18px;
+  font-size: 0.85em;
 }
 
-.reset-likes:hover {
-  background: #2c63a8;
+.status {
+  margin: 0;
+  text-align: center;
+}
+
+.bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
 
 @media (max-width: 600px) {

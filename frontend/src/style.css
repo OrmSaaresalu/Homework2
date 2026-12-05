@@ -36,3 +36,32 @@ a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Blue pill button used on every page (see the figures in the assignment) */
+.pill-button {
+  padding: 6px 22px;
+  border: none;
+  border-radius: 999px;
+  background: #7aa2e3;
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.pill-button:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+.pill-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
