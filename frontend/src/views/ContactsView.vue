@@ -2,7 +2,7 @@
   <section class="contacts">
     <h1>Contact us</h1>
     <p>Team: Arthur Klettenberg &amp; Orm Saaresalu</p>
-    <p>Email: team@example.com</p>
+    <p>Email: saaresalu@ut.ee</p>
     <p>University of Tartu &middot; Web Application Development</p>
   </section>
 </template>
