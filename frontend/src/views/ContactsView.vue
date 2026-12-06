@@ -1,7 +1,7 @@
 <template>
   <section class="contacts">
     <h1>Contact us</h1>
-    <p>Team: Arthur &amp; Orm Saaresalu</p>
+    <p>Team: Arthur Klettenberg &amp; Orm Saaresalu</p>
     <p>Email: team@example.com</p>
     <p>University of Tartu &middot; Web Application Development</p>
   </section>
