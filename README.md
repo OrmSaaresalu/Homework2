@@ -30,3 +30,8 @@ The JWT is stored in an httpOnly cookie, as in the week 14 lab.
 | POST | /api/auth/login | no | `{ email, password }`, sets the JWT cookie |
 | POST | /api/auth/logout | no | removes the JWT cookie |
 | GET | /api/posts | JWT cookie | all posts, newest first |
+| POST | /api/posts | JWT cookie | `{ body }`, creates a post (date set by the database), 201 + the post, 400 if the body is blank |
+| DELETE | /api/posts | JWT cookie | deletes all posts, 204 |
+| GET | /api/posts/:id | JWT cookie | one post, 404 if it does not exist |
+| PUT | /api/posts/:id | JWT cookie | `{ body }`, updates the body, 200 + the post, 400 if blank, 404 if missing |
+| DELETE | /api/posts/:id | JWT cookie | deletes one post, 204, 404 if missing |
