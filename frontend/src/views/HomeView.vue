@@ -33,6 +33,16 @@ async function logout() {
 function goToAddPost() {
   router.push({ name: "add-post" });
 }
+
+async function deleteAll() {
+  if (!window.confirm("Delete all posts?")) return;
+
+  try {
+    await store.dispatch("posts/deleteAllPosts");
+  } catch (error) {
+    console.error("Failed to delete all posts:", error);
+  }
+}
 </script>
 
 <template>
@@ -48,7 +58,9 @@ function goToAddPost() {
 
       <div class="bottom-actions">
         <button class="pill-button" type="button" @click="goToAddPost">Add post</button>
-        <!-- TODO (teammate): "Delete all" button goes here (dispatch posts/deleteAllPosts) -->
+        <button class="pill-button" type="button" :disabled="!hasPosts" @click="deleteAll">
+          Delete all
+        </button>
       </div>
     </div>
 
