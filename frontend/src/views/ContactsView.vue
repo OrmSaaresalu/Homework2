@@ -1,8 +1,7 @@
 <template>
   <section class="contacts">
     <h1>Contact us</h1>
-    <!-- TODO: replace the placeholders with the team's real details -->
-    <p>Team: Arthur &amp; (teammate's name)</p>
+    <p>Team: Arthur &amp; Orm Saaresalu</p>
     <p>Email: team@example.com</p>
     <p>University of Tartu &middot; Web Application Development</p>
   </section>
